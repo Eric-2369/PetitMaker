@@ -1,0 +1,37 @@
+services:
+  petitmaker:
+    image: "${PETIT_IMAGE:?set PETIT_IMAGE}"
+    container_name: "petitmaker-container"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-network"
+
+      - "traefik.http.services.petitmaker.loadbalancer.server.port=8080"
+      - "traefik.http.routers.petitmaker.service=petitmaker"
+      - "traefik.http.routers.petitmaker.rule=Host(`${PETIT_HOST:?set PETIT_HOST}`)"
+      - "traefik.http.routers.petitmaker.entrypoints=websecure"
+      - "traefik.http.routers.petitmaker.tls.certresolver=leresolver"
+      - "traefik.http.routers.petitmaker.priority=10"
+    volumes:
+      - "petitmaker-volume:/data"
+    networks:
+      - "traefik-network"
+    restart: "unless-stopped"
+    environment:
+      - "TZ=Asia/Shanghai"
+      - "PUBLIC_ORIGIN=https://${PETIT_HOST:?set PETIT_HOST}"
+      - "PETIT_USERNAME=${PETIT_USERNAME:?set PETIT_USERNAME}"
+      - "PETIT_API_KEY=${PETIT_API_KEY:?set PETIT_API_KEY}"
+      - "PETIT_PASSWORD_HASH=${PETIT_PASSWORD_HASH:?set PETIT_PASSWORD_HASH}"
+    security_opt:
+      - "no-new-privileges:true"
+    cap_drop:
+      - "ALL"
+
+volumes:
+  petitmaker-volume:
+    name: "petitmaker-volume"
+
+networks:
+  traefik-network:
+    external: true

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>我的地图 · PetitMaker</title>
+<link rel="icon" href="/login/logo.png">
+<style>
+@font-face{font-family:'Alibaba PuHuiTi 3';font-weight:500;font-display:swap;src:url('%ASSET:AlibabaPuHuiTi-Medium%') format('woff2')}
+@font-face{font-family:'Alibaba PuHuiTi 3';font-weight:700;font-display:swap;src:url('%ASSET:AlibabaPuHuiTi-Bold%') format('woff2')}
+@font-face{font-family:'Alibaba PuHuiTi 3';font-weight:900;font-display:swap;src:url('%ASSET:AlibabaPuHuiTi-Heavy%') format('woff2')}
+@font-face{font-family:'PW Rounded Sans';font-weight:500;font-display:swap;src:url('%ASSET:Quicksand-Medium%') format('woff2')}
+@font-face{font-family:'PW Rounded Sans';font-weight:700;font-display:swap;src:url('%ASSET:Quicksand-Bold%') format('woff2')}
+:root{--plate:#FDFBE0;--inset:#EAE8CD;--line:#DEDCC1;--track:#D5D3B8;--ink:#544833;--text:#4A3B32;--muted:#8A7B72;--active:#FFDA7E;--dark:#43413D;--sea:#97E1FF;--danger:#B03A2E;--danger-bg:#F6E3E0}
+*{box-sizing:border-box}
+html{background:#F0EFD9}
+body{margin:0;min-height:100svh;color:var(--ink);font:500 15px/1.5 'PW Rounded Sans','Alibaba PuHuiTi 3','Varela Round',system-ui,sans-serif}
+button,input{font:inherit;color:inherit;border:0}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,.card:focus-visible{outline:2px solid #B3541E;outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:14px clamp(16px,4vw,40px);background:rgba(240,239,217,.92);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;margin-right:auto;color:var(--ink);text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:10px}
+.brand small{font-weight:500;color:var(--muted);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;background:var(--inset);transition:transform .12s,background .12s;white-space:nowrap}
+.pill:hover{background:var(--track)}.pill:active{transform:scale(.97)}
+.pill.primary{background:var(--ink);color:#fff}.pill.primary:hover{background:var(--dark)}
+.pill.ghost{background:transparent}.pill.ghost:hover{background:var(--inset)}
+.pill.on{background:var(--active)}
+.pill.danger{background:var(--danger-bg);color:var(--danger)}
+main{padding:12px clamp(16px,4vw,40px) 64px;max-width:1440px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:18px 0 22px}
+.head h1{margin:0 auto 0 0;font-weight:900;font-size:clamp(26px,3.4vw,34px);line-height:1.15;color:var(--text)}
+.head h1 small{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{position:relative;display:flex;flex-direction:column;border-radius:22px;background:var(--plate);outline:1px solid var(--line);overflow:hidden;cursor:pointer;transition:transform .16s,outline-color .16s;text-align:left;padding:0}
+.card:hover{transform:translateY(-3px);outline-color:var(--track)}
+.thumb{position:relative;aspect-ratio:169/140;background:var(--sea);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s}
+.thumb img.ready{opacity:1}
+.live{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;background:rgba(253,251,224,.92);font-size:12px;font-weight:700}
+.live:before{content:'';width:8px;height:8px;border-radius:50%;background:#6BCB77;box-shadow:0 0 0 3px rgba(107,203,119,.25)}
+.info{padding:12px 16px 14px;display:grid;gap:2px}
+.title{font-weight:700;font-size:16px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:30px}
+.meta{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more{position:absolute;right:10px;bottom:14px;width:30px;height:30px;border-radius:50%;background:transparent;display:grid;place-items:center;font-weight:900;letter-spacing:1px}
+.more:hover{background:var(--inset)}
+.menu{position:fixed;z-index:20;min-width:168px;padding:6px;border-radius:16px;background:var(--plate);outline:1px solid var(--line);display:grid}
+.menu button{background:none;text-align:left;padding:9px 12px;border-radius:10px;font-weight:700;font-size:14px}
+.menu button:hover{background:var(--inset)}
+.menu button.danger{color:var(--danger)}
+.new{display:grid;place-items:center;align-content:center;gap:10px;min-height:250px;border-radius:22px;border:2px dashed var(--track);background:transparent;color:var(--muted);font-weight:700;transition:background .15s,color .15s}
+.new:hover{background:var(--plate);color:var(--ink)}
+.new b{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--inset);font-size:28px;line-height:1;color:var(--ink)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted)}
+dialog{border:0;padding:0;border-radius:26px;background:var(--plate);color:var(--ink);width:min(560px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(74,59,50,.4)}
+dialog form{padding:26px 28px 24px;display:grid;gap:16px}
+dialog h2{margin:0;font-size:22px;font-weight:900;color:var(--text)}
+dialog label{display:grid;gap:6px;font-weight:700;font-size:14px}
+dialog input[type=text]{border-radius:12px;padding:11px 14px;background:var(--inset);font-weight:500}
+.planets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.planet{display:grid;gap:6px;padding:8px 8px 10px;border-radius:18px;background:var(--inset);font-weight:700;text-align:center;outline:3px solid transparent;transition:outline-color .12s,background .12s}
+.planet img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:12px}
+.planet[aria-pressed=true]{background:var(--active);outline-color:var(--ink)}
+.segment{display:inline-flex;padding:4px;border-radius:999px;background:var(--track);gap:2px;justify-self:start}
+.segment button{padding:7px 16px;border-radius:999px;background:transparent;font-weight:700;font-size:14px}
+.segment button[aria-pressed=true]{background:var(--plate)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;padding:10px 18px;border-radius:999px;background:var(--dark);color:#fff;font-weight:700;font-size:14px;transition:opacity .2s,transform .2s;pointer-events:none;z-index:30}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.drop{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(74,59,50,.4);padding:24px}
+.drop.on{display:grid}
+.drop div{display:grid;gap:4px;text-align:center;padding:40px 56px;border-radius:28px;background:var(--plate);outline:3px dashed var(--ink);outline-offset:-12px;font-weight:900;font-size:22px;color:var(--text)}
+.drop small{font-size:14px;font-weight:500;color:var(--muted)}
+.choices{display:grid;gap:10px}
+.choice{display:grid;gap:2px;text-align:left;padding:14px 16px;border-radius:16px;background:var(--inset)}
+.choice:hover{background:var(--track)}
+.choice b{font-size:15px}.choice span{font-size:13px;color:var(--muted)}
+.busy{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(74,59,50,.3)}
+.busy div{padding:18px 26px;border-radius:20px;background:var(--plate);font-weight:700}
+.hint{font-size:13px;color:var(--muted);margin:-8px 0 0}
+@media(max-width:560px){.brand small{display:none}.head .pill{padding:9px 14px}}
+</style>
+<div class="bar">
+  <a class="brand" href="/"><img src="/login/logo.png" alt="">PetitMaker <small>地图工作室</small></a>
+  <button class="pill ghost" id="trash" type="button">回收站</button>
+  <form action="/logout" method="post"><button class="pill ghost">退出</button></form>
+</div>
+<main>
+  <div class="head">
+    <h1 id="heading">我的地图<small id="count">　</small></h1>
+    <button class="pill" id="import" type="button" title="地图 JSON、分享图或分享链接">导入</button>
+    <button class="pill primary" id="create" type="button">＋ 新建地图</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<input type="file" id="file" accept=".json,application/json,image/*" hidden>
+<div class="drop" id="drop"><div>松开即可导入<small>地图 JSON 或分享图</small></div></div>
+<dialog id="linkDialog">
+  <form method="dialog">
+    <h2>导入地图</h2>
+    <div class="choices">
+      <button type="button" class="choice" id="pickFile"><b>选择文件</b><span>地图 JSON，或带分享码的分享图（PNG、JPG 都可以）</span></button>
+    </div>
+    <label>或粘贴分享链接<input type="text" name="link" placeholder="https://petitmaker.cc/?…" autocomplete="off" spellcheck="false"></label>
+    <p class="hint">也可以在地图库页面直接 Ctrl+V 粘贴复制的分享图或链接，或把文件拖进窗口。</p>
+    <div class="actions"><button class="pill ghost" value="cancel" formnovalidate>取消</button><button class="pill primary" value="ok">导入链接</button></div>
+  </form>
+</dialog>
+<dialog id="newDialog">
+  <form method="dialog">
+    <h2>新建地图</h2>
+    <label>名称<input type="text" name="title" maxlength="60" required placeholder="例如：春日小镇"></label>
+    <div class="planets" id="planets"></div>
+    <div class="segment" id="start" role="group" aria-label="起始地形">
+      <button type="button" data-start="original" aria-pressed="true">星球原始地形</button>
+      <button type="button" data-start="flat" aria-pressed="false">平地</button>
+    </div>
+    <div class="actions"><button class="pill ghost" value="cancel" formnovalidate>取消</button><button class="pill primary" value="ok">创建并打开</button></div>
+  </form>
+</dialog>
+<dialog id="nameDialog">
+  <form method="dialog">
+    <h2 id="nameHeading">重命名</h2>
+    <label>名称<input type="text" name="title" maxlength="60" required></label>
+    <p class="hint" id="nameHint"></p>
+    <div class="actions"><button class="pill ghost" value="cancel" formnovalidate>取消</button><button class="pill primary" value="ok">确定</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="/app/maps.js" type="module"></script>
+</html>

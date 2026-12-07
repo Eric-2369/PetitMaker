@@ -61,6 +61,10 @@ export default function App() {
     return onAfterPaint(() => { startWarm(); });
   }, [splashActive]);
 
+  useEffect(() => {
+    if (import.meta.env.VITE_SELFHOST === '1') void import('../../../selfhost/browser');
+  }, []);
+
   // Hydrate provider, model, supervision and key status at boot. Sessions hydrate with their map.
   useEffect(() => { void hydrateAssistantConnection(); }, []);
 

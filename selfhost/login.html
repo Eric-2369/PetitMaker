@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>登录 · PetitMaker</title>
+<link rel="icon" href="/login/logo.png">
+<style>
+@font-face{font-family:'Alibaba PuHuiTi 3';font-weight:500;font-display:swap;src:url('%ASSET:AlibabaPuHuiTi-Medium%') format('woff2')}
+@font-face{font-family:'Alibaba PuHuiTi 3';font-weight:700;font-display:swap;src:url('%ASSET:AlibabaPuHuiTi-Bold%') format('woff2')}
+@font-face{font-family:'PW Rounded Sans';font-weight:500;font-display:swap;src:url('%ASSET:Quicksand-Medium%') format('woff2')}
+@font-face{font-family:'PW Rounded Sans';font-weight:700;font-display:swap;src:url('%ASSET:Quicksand-Bold%') format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;color:#544833;background:#F0EFD9;
+  font:500 16px/1.5 'PW Rounded Sans','Alibaba PuHuiTi 3','Varela Round',system-ui,sans-serif}
+main{width:min(880px,100%);display:grid;grid-template-columns:1.07fr 1fr;border-radius:28px;overflow:hidden;background:#FDFBE0;outline:1px solid #DEDCC1}
+figure{margin:0;position:relative;display:grid;align-content:center;background:#A4D5CC;overflow:hidden}
+figure img{display:block;width:100%}
+figcaption{position:absolute;bottom:20px;left:22px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#38584E}
+figcaption:before{content:'';width:16px;height:2px;background:currentColor}
+section{padding:48px clamp(24px,4vw,48px)}
+header{display:flex;align-items:center;gap:10px;font-weight:700;color:#544833}
+header img{width:36px;height:36px;border-radius:10px}
+h1{font-size:clamp(24px,3vw,30px);line-height:1.2;margin:32px 0 22px;font-weight:700;color:#4A3B32}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0}
+input,button{width:100%;border:0;font:inherit;color:inherit}
+input{display:block;margin-top:6px;border-radius:12px;padding:12px 14px;background:#EAE8CD;font-weight:500}
+input::selection{background:#FFDA7E}
+button{margin-top:18px;border-radius:999px;padding:12px;background:#544833;color:#FFF;font-weight:700;cursor:pointer;transition:transform .12s}
+button:hover{background:#43413D}button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible{outline:2px solid #B3541E;outline-offset:2px}
+.error{margin:0 0 6px;padding:10px 14px;border-radius:12px;background:#F6E3E0;color:#B03A2E;font-size:14px;font-weight:700}
+.error:empty{display:none}
+@media(max-width:620px){main{grid-template-columns:1fr;max-width:380px}figure{height:142px}figure img{width:65%;margin:auto}figcaption{bottom:8px;left:12px}section{padding:24px}h1{margin:18px 0}body{padding:16px}}
+</style>
+<main>
+  <figure><img src="/login/island.png" alt="禾夏星球地形图"><figcaption>禾夏 · Hexia</figcaption></figure>
+  <section>
+    <header><img src="/login/logo.png" alt="">PetitMaker</header>
+    <h1>登录地图工作室</h1>
+    <p class="error" role="alert">%ERROR%</p>
+    <form action="/login%NEXT%" method="post">
+      <label>用户名<input name="username" autocomplete="username" required autofocus autocapitalize="off" spellcheck="false"></label>
+      <label>密码<input type="password" name="password" autocomplete="current-password" required></label>
+      <button>登录</button>
+    </form>
+  </section>
+</main>
+</html>

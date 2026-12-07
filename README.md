@@ -1,3 +1,5 @@
+[私有 Docker 部署、实时观看和本地设计工具](docs/SELFHOST.zh-CN.md)
+
 <div align="center">
 
 <picture>

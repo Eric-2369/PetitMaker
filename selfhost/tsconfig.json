@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "types": ["node"], "tsBuildInfoFile": "../.tsbuild/selfhost.tsbuildinfo" },
+  "include": ["engine.ts", "browser.ts", "merge.ts", "CloudBar.tsx", "../src/**/*.d.ts"]
+}
